@@ -328,7 +328,7 @@ const groups=[
  ['Family support','family',[['Family Telemedicine','Care for the whole family'],['Mental &amp; Behavioral Health','Unlimited sessions'],['Wellness Resources','Stress, sleep, nutrition and more']]]];
 $('grid').innerHTML=groups.map(([t,ic,items])=>`<article class="grp"><header><svg viewBox="0 0 24 24" aria-hidden="true">${icons[ic]}</svg><h3>${t}</h3></header><ul>${items.map(([b,d])=>`<li><b>${b}</b>${d}</li>`).join('')}</ul></article>`).join('');
 
-const presets=[20,50,100,250,500,1000,2500,5000];
+const presets=[20,50,100,250,500,1000,2500,5000,10000];
 $('chips').innerHTML=presets.map(n=>`<button type="button" class="chip" data-n="${n}" aria-pressed="false">${n.toLocaleString()}</button>`).join('');
 
 let state={n:50,ft:80,m:5};
