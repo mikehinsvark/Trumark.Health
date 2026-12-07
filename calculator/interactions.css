@@ -1,0 +1,58 @@
+/* Floating page navigation, inspired by the supplied mint-dot reference. */
+.section-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:5px;width:58px;padding:7px;background:#051c25ed;color:#5af1cd;border:1px solid #43d5c12b;border-radius:32px;box-shadow:0 8px 35px #061b3440;backdrop-filter:blur(14px)}
+.section-arrow,.section-toggle{display:flex;align-items:center;justify-content:center;flex-shrink:0;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #34d5c33b;background:#061b24;color:#5af1cd;cursor:pointer;transition:background .2s,box-shadow .2s,color .2s}
+.section-arrow svg{width:22px;height:22px;stroke-width:2.3}.section-arrow:hover:not(:disabled),.section-toggle:hover{background:#0c3238;box-shadow:0 0 20px #20dcc32b}.section-arrow:disabled{opacity:.32;cursor:default}
+.section-dots{display:flex;flex-direction:column;width:44px}.section-dots[hidden]{display:none}
+.section-dot{display:flex;position:relative;align-items:center;justify-content:center;min-height:38px;min-width:44px;text-decoration:none;border-radius:10px;color:#d1e7e6}
+.section-dot i{width:10px;height:10px;border-radius:50%;background:#2d5552;box-shadow:0 0 0 0 transparent;transition:background .2s,box-shadow .2s,transform .2s;flex-shrink:0}
+.section-dot[aria-current=location] i{background:#00e2be;transform:scale(1.35);box-shadow:0 0 17px 5px #00e2be50}
+.section-dot:hover i,.section-dot:focus-visible i{background:#94ffe8;box-shadow:0 0 18px #00e2be70}
+.section-dot span{position:absolute;right:55px;white-space:nowrap;padding:8px 12px;border:1px solid #37c8b93b;border-radius:9px;background:#071c2af7;color:#e4fff9;font:600 14px/1.4 var(--font);box-shadow:0 8px 20px #05142b26;opacity:0;visibility:hidden;transform:translateX(5px);transition:opacity .15s,transform .15s;pointer-events:none}
+.section-dot:hover span,.section-dot:focus-visible span{opacity:1;visibility:visible;transform:none}
+.section-toggle{border-color:transparent;background:transparent;color:#a8d2cb}.section-toggle svg{width:19px;height:19px}.section-toggle span{display:none}
+.section-nav :focus-visible{outline:3px solid #72f6db;outline-offset:2px}
+.section-nav:not(.is-expanded){border-radius:28px}.section-nav:not(.is-expanded) .section-toggle{order:1}.section-nav:not(.is-expanded) .section-next{order:2}
+/* A spotlight follows the pointer, with a matching colored border and halo. */
+.glow-card{position:relative;isolation:isolate;--glow-color:#20c9b0;--glow-x:50%;--glow-y:50%;transition:box-shadow .22s,border-color .22s}
+.glow-card::before,.glow-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .22s}
+.glow-card::before{z-index:-1;background:radial-gradient(260px circle at var(--glow-x) var(--glow-y),color-mix(in srgb,var(--glow-color) 22%,transparent),transparent 78%)}
+.glow-card::after{z-index:2;border:1px solid color-mix(in srgb,var(--glow-color) 65%,transparent);box-shadow:inset 0 0 20px color-mix(in srgb,var(--glow-color) 12%,transparent)}
+.glow-card.glow-active::before,.glow-card.glow-active::after,.glow-card:focus-within::after{opacity:1}
+.glow-card.glow-active,.glow-card:focus-within{box-shadow:0 0 0 1px color-mix(in srgb,var(--glow-color) 18%,transparent),0 12px 38px color-mix(in srgb,var(--glow-color) 22%,transparent)}
+.benefit-card{--glow-color:var(--accent)}.results-panel,.savings-grid>div,.video-card{--glow-color:#4675f5}.value-card,.brochure-card,.team-row{--glow-color:#a27bff}.controls-panel,.mix>div,.hero-video{--glow-color:#5af1cd}
+@media(min-width:1400px){.section-dot{min-height:44px}}
+@media(max-width:1399px){
+  .section-nav{top:auto;bottom:18px;right:18px;transform:none;width:auto;max-height:calc(100dvh - 115px);border-radius:28px}
+  .section-nav:not(.is-expanded){flex-direction:row;gap:4px;padding:6px}
+  .section-nav:not(.is-expanded) .section-toggle{border-radius:20px;padding:0 10px;gap:8px}
+  .section-toggle span{display:inline;font:600 14px var(--font)}
+  .section-nav.is-expanded{width:240px;align-items:stretch;border-radius:23px;padding:12px;overflow-y:auto;gap:3px}
+  .section-nav.is-expanded .section-arrow{align-self:center}
+  .section-nav.is-expanded .section-dots{width:100%}
+  .section-nav.is-expanded .section-dot{justify-content:flex-start;gap:16px;padding:0 14px;min-height:44px}
+  .section-nav.is-expanded .section-dot span{position:static;opacity:1;visibility:visible;transform:none;background:none;box-shadow:none;border:0;padding:0;white-space:normal;font-size:14px}
+  .section-nav.is-expanded .section-dot[aria-current=location]{background:#5af1cd0f}
+  .section-nav.is-expanded .section-toggle{gap:9px;border-radius:12px;border-top:1px solid #5af1cd20;margin-top:5px}
+  footer{padding-bottom:100px}
+}
+@media(max-width:620px){.section-nav{right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-height:calc(100dvh - 96px)}.section-nav.is-expanded{width:min(240px,calc(100vw - 24px))}}
+@media(prefers-reduced-motion:reduce){.section-nav *,.glow-card,.glow-card::before,.glow-card::after{transition:none!important}.glow-card::before{background:radial-gradient(260px circle at center,color-mix(in srgb,var(--glow-color) 16%,transparent),transparent 78%)}}
+@media print{.section-nav,.glow-card::before,.glow-card::after{display:none!important}.glow-card{box-shadow:none!important}footer{padding-bottom:12px}}
+
+/* Supplied 3D benefit artwork, kept compact and uncropped. */
+.benefit-icon.benefit-image{width:64px;height:64px;background:transparent;border:0;border-radius:14px;overflow:hidden}
+.benefit-image img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}
+@media(max-width:620px){.benefit-icon.benefit-image{width:56px;height:56px}}
+
+/* Give each brochure a matching tint, badge and pointer-following spotlight. */
+.documents{display:grid;gap:8px}
+.documents li+li{border-top:0}
+.documents a{--doc-accent:#7352ba;--glow-color:#a27bff;padding:12px;border:1px solid color-mix(in srgb,var(--glow-color) 20%,white);border-radius:12px;background:color-mix(in srgb,var(--glow-color) 5%,white);transition:background .22s,border-color .22s,box-shadow .22s,color .22s}
+.documents li:nth-child(1) a{--doc-accent:#0e846d;--glow-color:#20c9b0}
+.documents li:nth-child(2) a{--doc-accent:#2858ca;--glow-color:#4675f5}
+.documents li:nth-child(3) a{--doc-accent:#7850c4;--glow-color:#a27bff}
+.documents li:nth-child(4) a{--doc-accent:#be5c37;--glow-color:#ef9574}
+.documents a .pdf-icon{color:var(--doc-accent);background:color-mix(in srgb,var(--glow-color) 15%,white)}
+.documents a:is(:hover,:focus-visible){color:var(--ink);background:color-mix(in srgb,var(--glow-color) 10%,white);border-color:color-mix(in srgb,var(--glow-color) 55%,white)}
+.documents a:is(:hover,:focus-visible) b{color:var(--doc-accent)}
+.documents a:focus-visible::before{opacity:1}
