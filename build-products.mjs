@@ -158,3 +158,22 @@ for(const [file,url] of [["index.html",""],["quantum.html","quantum.html"],["lif
   html=html.replace('</body>',scrollNavigation+'</body>');
   fs.writeFileSync(file,html.replace("</head>",`<link rel="canonical" href="https://trumark.health/${url}"></head>`));
 }
+
+// Install one consistent picker on the generated and hand-authored pages.
+const themePicker=`<div class="theme-picker" role="group" aria-label="Color theme"><button type="button" data-mode="light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Light</button><button type="button" data-mode="dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.5A9 9 0 0 1 10.5 3.2a9 9 0 1 0 10.3 10.3Z"/></svg>Dark</button></div>`;
+for (const file of ['index.html','quantum.html','lifex.html','crc-benefits.html','dreams-insurance.html','resource-viewer.html','calculator/index.html']) {
+  const calculator = file === 'calculator/index.html';
+  const prefix = calculator ? '../' : '';
+  let html = fs.readFileSync(file, 'utf8');
+  if (!calculator && !html.includes('sister-page')) {
+    html = html.replace(/<body(?: class="([^"]+)")?>/, (_, classes) => '<body class="sister-page' + (classes ? ' ' + classes : '') + '">');
+  }
+  const setup = '<script src="'+prefix+'theme.js"></script>';
+  const palette = '<link rel="stylesheet" href="'+prefix+'theme.css">'+(calculator ? '<link rel="stylesheet" href="modes.css">' : '');
+  html = html.replace(setup, '').replace(/<meta charset="[^"]+">/i, '$&'+setup);
+  html = html.replace(palette, '').replace('</head>', palette+'</head>');
+  const anchor = file === 'resource-viewer.html' ? '</header>' : '</nav>';
+  html = html.replace(/<div class="theme-picker"[^>]*>[\s\S]*?<\/div>/, '');
+  html = html.replace(anchor, anchor === '</header>' ? themePicker + anchor : anchor + themePicker);
+  fs.writeFileSync(file, html);
+}

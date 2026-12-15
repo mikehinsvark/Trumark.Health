@@ -1,0 +1,88 @@
+/* The calculator has independent typography, print rules and card tracking. */
+@media screen {
+  .header-inner { gap:clamp(14px,2vw,26px) }
+  .header-inner .brand { min-width:0 }
+  .header-inner .btn { flex:none }
+  .footer-inner a { flex:none }
+  .footer-inner p { min-width:0 }
+  .documents a .pdf-icon { color:color-mix(in srgb,var(--doc-accent) 72%,#05132c) }
+  [data-theme="light"] .documents a :is(b,small) { color:#243e5d }
+  [data-theme="light"] .documents a:is(:hover,:focus-visible) b { color:color-mix(in srgb,var(--doc-accent) 70%,#00122a) }
+  .header-inner nav { margin-right:0 }
+  .header-inner .theme-picker svg { width:17px; height:17px }
+  @media(max-width:980px) {
+    .header-inner nav { gap:14px; font-size:13px }
+    .header-inner .btn.small { padding-inline:14px }
+  }
+  @media(max-width:620px) {
+    .site-header .header-inner { gap:8px; width:calc(100% - 24px) }
+    .header-inner .theme-picker button { padding-inline:7px }
+    .header-inner .btn.small { font-size:13px; padding-inline:12px; min-height:40px }
+  }
+  @media(max-width:460px) {
+    .site-header .header-inner { display:grid; grid-template-columns:1fr auto; gap:2px 10px; height:auto; padding-block:4px 8px }
+    .header-inner .brand { grid-column:1/-1; width:168px; margin:auto }
+    .header-inner .theme-picker { justify-self:start }
+    .header-inner .btn.small { padding-inline:18px }
+    html { scroll-padding-top:110px }
+  }
+  [data-theme="light"] .hero {
+    color:#0a2442;
+    background:radial-gradient(ellipse at 90% 13%,#b4ebe7,transparent 45%),
+      linear-gradient(135deg,#fff 5%,#eef7ff 44%,#d7e8ff 71%,#e8f9ff);
+  }
+  [data-theme="light"] .hero-grid { background-image:linear-gradient(#446aba08 1px,transparent 1px),linear-gradient(90deg,#446aba08 1px,transparent 1px) }
+  [data-theme="light"] .hero h1 span { background-image:linear-gradient(110deg,#007568,#0052ba 65%,#673bb2) }
+  [data-theme="light"] .hero-intro .cyan { color:#006962 }
+  [data-theme="light"] .hero-copy { color:#334c6a }
+  [data-theme="light"] .hero-video { color:white; border-color:#86bdd8; box-shadow:0 12px 32px #0c315b35 }
+  [data-theme="light"] .calculator {
+    background:linear-gradient(120deg,#092b44,#081937 64%); border-color:#97c3d9; box-shadow:0 14px 44px #1544742e
+  }
+  [data-theme="light"] .controls-panel { color:#f2f8ff; color-scheme:dark }
+  [data-theme="light"] .impact-strip { color:#223f64; font-weight:600 }
+  [data-theme="light"] .impact-strip i { box-shadow:0 0 0 1px #00163f30 }
+  [data-theme="light"] .benefits-section { background:linear-gradient(#f4f9ff,#fff) }
+  [data-theme="light"] .benefit-card {
+    background:linear-gradient(140deg,#fff,var(--bg) 44%,color-mix(in srgb,var(--glow-color) 16%,white));
+    border-color:color-mix(in srgb,var(--glow-color) 52%,white); border-top:3px solid var(--glow-color);
+    box-shadow:0 10px 28px #1027690e;
+  }
+  [data-theme="light"] .benefit-card h3 { color:color-mix(in srgb,var(--accent) 77%,#081831) }
+  [data-theme="light"] :is(.benefit-card li span,.annual-wrap>span,.pay-heading,.pay-row small,.results-panel .micro,.savings-grid span) { color:#435976 }
+  [data-theme="light"] .pay-row strong::before { color:#435976 }
+  [data-theme="light"] .benefit-card li { border-color:color-mix(in srgb,var(--glow-color) 30%,white) }
+  [data-theme="light"] .resources-section { background:linear-gradient(130deg,#e7f7fc,#ebf0ff) }
+
+  [data-theme="dark"] body {
+    --ink:#eff6ff; --muted:#b9cce1; --blue:#81dcff; --line:#294967;
+    background:#031121; color:var(--ink);
+  }
+  [data-theme="dark"] .calculator { background:#0c203b }
+  [data-theme="dark"] .results-panel { background:linear-gradient(141deg,#0b3549,#07192e 82%); box-shadow:inset 0 0 0 1px #56ede436 }
+  [data-theme="dark"] :is(.estimate-tag,.results-top .eyebrow,.annual-wrap>span,.savings-grid span,.result-sub,.results-panel .micro,
+    .key,.result-actions button,.pay-row small,.pay-heading,.benefit-card li span,.pay-row strong::before) { color:var(--muted) }
+  [data-theme="dark"] .big-money { color:var(--mint); text-shadow:0 0 26px #30eac234 }
+  [data-theme="dark"] :is(#msg,.result-actions button:hover) { color:var(--mint) }
+  [data-theme="dark"] :is(.savings-grid>div,.facts span) { background:#0f2946; border-color:#325377 }
+  [data-theme="dark"] :is(.estimate-tag,.story,.pay-row,.pay-heading,.documents li,.documents a) { border-color:#3c5a78 }
+  [data-theme="dark"] .employee-section { background:linear-gradient(115deg,#07192f,#1b1d40) }
+  [data-theme="dark"] :is(.purple,.zero-cost>strong,.pay-row strong,.team-row h3) { color:#ceb7ff }
+  [data-theme="dark"] .team-row { background:#302961; border-color:#7c65b4 }
+  [data-theme="dark"] .benefit-card {
+    --bg:#062e37; --border:#226463; --accent:#63f2da;
+    background:linear-gradient(140deg,var(--bg),#09192e); border-top:3px solid var(--accent);
+  }
+  [data-theme="dark"] .protection { --bg:#0c2c52; --border:#305789; --accent:#85c7ff }
+  [data-theme="dark"] .wellness { --bg:#2d2156; --border:#57488a; --accent:#c3aaff }
+  [data-theme="dark"] .family { --bg:#402632; --border:#7c4d50; --accent:#ffb191 }
+  [data-theme="dark"] .resources-section { background:#06162b }
+  [data-theme="dark"] :is(.brochure-card,.video-card) { background:#0d2441; border-color:var(--line) }
+  [data-theme="dark"] .documents a { background:color-mix(in srgb,var(--glow-color) 10%,#091d35); color:#eff8ff }
+  [data-theme="dark"] .documents a:is(:hover,:focus-visible) { background:#183657 }
+  [data-theme="dark"] .documents a:is(:hover,:focus-visible) b { color:white }
+  [data-theme="dark"] .btn.dark { background:#0a4261; border-color:#44c8d8 }
+  [data-theme="dark"] .btn.dark:hover { background:#07546b }
+  [data-theme] :focus-visible { outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 6px #0061b0 }
+  [data-theme] .theme-picker button:focus-visible { outline-offset:-3px; box-shadow:none }
+}

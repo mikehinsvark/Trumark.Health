@@ -51,4 +51,20 @@ check('LifeX plan date and CRC resource audience remain explicit',()=>{
 check('Explorer tabs identify valid corresponding panels',()=>{
   for(const page of ['quantum.html','lifex.html']){const content=fs.readFileSync(''+page,'utf8');for(const [,id] of content.matchAll(/role="tab"[^>]+aria-controls="([^"]+)"/g))assert.ok(content.includes(`id="${id}" role="tabpanel"`));}
 });
+check('Shared color controls, early preference and styles on every route',()=>{
+  const paths = ['index.html','lifex.html','quantum.html','crc-benefits.html','dreams-insurance.html','resource-viewer.html','calculator/index.html'];
+  for (const file of paths) {
+    const html=fs.readFileSync(file,'utf8');
+    const prefix=file.startsWith('calculator/') ? '../' : '';
+    const header = html.match(/<header[\s\S]*?<\/header>/)?.[0] || '';
+    for (const mode of ['light','dark']) {
+      assert.equal(header.split('data-mode="'+mode+'"').length, 2, file+' '+mode);
+    }
+    const script=html.indexOf('src="'+prefix+'theme.js"');
+    assert.ok(script>0 && script<html.indexOf('rel="stylesheet"'),file+' preference');
+    assert.ok(html.includes('href="'+prefix+'theme.css"'),file+' palette');
+    if (prefix) assert.ok(html.includes('href="modes.css"'));
+  }
+  for(const file of ['theme.css','theme.js','calculator/modes.css']) assert.ok(fs.statSync(file).size>0);
+});
 console.log(`${checks} validation groups passed.`);
