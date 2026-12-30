@@ -11,10 +11,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="interactions.css">
-  <script src="calculator.js" defer></script>
+  <link rel="stylesheet" href="interactions.css?v=inline-video">
+  <script src="calculator.js?v=inline-video" defer></script>
   <script src="referral.js" defer></script>
-  <script src="interactions.js" defer></script>
+  <script src="interactions.js?v=inline-video" defer></script>
+  <script src="https://fast.wistia.com/player.js" async></script>
+  <script src="https://fast.wistia.com/embed/wafto2tg58.js" async type="module"></script>
 <link rel="stylesheet" href="../theme.css"><link rel="stylesheet" href="modes.css"></head>
 <body>
 <a class="skip" href="#calculator">Skip to calculator</a>
@@ -35,10 +37,18 @@
         <h1>Better benefits.<br><span>Brighter bottom line.</span></h1>
         <p class="hero-copy">See what your business could keep—and what your people could gain. Explore your potential with a Section 125 preventive health plan.</p>
       </div>
-      <a class="hero-video" href="https://mikeceo.wistia.com/s/ydgx6igmq0moq71" target="_blank" rel="noopener" aria-label="Watch the 85-second Trumark Health introduction, opens in a new tab">
-        <img src="assets/video-poster.jpg" width="1000" height="563" alt="Trumark Health introduction video">
-        <span class="video-caption"><span class="play-icon" aria-hidden="true">▶</span><span>Meet Trumark Health<small>The 85-second introduction</small></span><span class="video-time">1:25</span></span>
-      </a>
+      <div class="hero-video">
+        <div class="intro-frame">
+          <wistia-player id="hero-intro" media-id="wafto2tg58" aspect="1.7777777777777777" preload="none"
+            poster="https://trumark.health/calculator/assets/video-poster.jpg" big-play-button="false"
+            controls-visible-on-load="false" aria-label="Trumark Health introduction"></wistia-player>
+        </div>
+        <button type="button" class="video-caption" aria-controls="hero-intro" aria-label="Play the 85-second Trumark Health introduction">
+          <span class="play-icon" aria-hidden="true">&#9654;</span>
+          <span>Meet Trumark Health<small>The 85-second introduction</small></span>
+          <span class="video-time">1:25</span>
+        </button>
+      </div>
     </div>
     <div class="calculator" id="calculator">
       <section class="controls-panel" aria-labelledby="controls-title">
@@ -96,7 +106,20 @@
 </section>
 <section class="section resources-section" id="resources">
   <div class="wrap"><div class="section-heading"><div><p class="eyebrow purple">TAKE A CLOSER LOOK</p><h2>From curious to confident.</h2></div><p>Watch the introduction, review the materials, and bring your questions to a conversation.</p></div>
-    <div class="resource-layout"><article class="video-card" id="video"><a class="large-poster" href="https://mikeceo.wistia.com/s/ydgx6igmq0moq71" target="_blank" rel="noopener"><img src="assets/video-poster.jpg" alt="Play the 85-second Trumark Health introduction" width="1000" height="563" loading="lazy"><span class="poster-play" aria-hidden="true">▶</span></a><div class="video-body"><span class="eyebrow blue">85 SECONDS WELL SPENT</span><h3>Meet the plan. Hear the stories.</h3><p>A short introduction featuring business owners across a range of industries.</p><a class="text-link" href="https://mikeceo.wistia.com/s/ydgx6igmq0moq71" target="_blank" rel="noopener">Play the introduction</a></div></article>
+    <div class="resource-layout">
+      <article class="video-card" id="video">
+        <div class="intro-frame">
+          <wistia-player id="resources-intro" media-id="wafto2tg58" aspect="1.7777777777777777" preload="none"
+            poster="https://trumark.health/calculator/assets/video-poster.jpg" big-play-button="false"
+            controls-visible-on-load="false" aria-label="Trumark Health introduction"></wistia-player>
+        </div>
+        <div class="video-body">
+          <span class="eyebrow blue">85 SECONDS WELL SPENT</span>
+          <h3>Meet Quantum Health Benefits.</h3>
+          <p>See how the plan works alongside existing health coverage and what a personalized review includes.</p>
+          <button type="button" class="text-link" aria-controls="resources-intro">Play the introduction</button>
+        </div>
+      </article>
     <article class="brochure-card" id="kit"><span class="eyebrow purple">THE BROCHURE KIT</span><h3>Your next conversation,<br>well prepared.</h3><p>Four resources to review with your CFO, CPA or HR team.</p><ul class="documents"><li><a href="brochures/fully-insured.pdf" target="_blank" rel="noopener"><span class="pdf-icon">PDF</span><span><b>Fully Insured Advantage</b><small>Plan structure and carrier information</small></span></a></li><li><a href="brochures/overview.pdf" target="_blank" rel="noopener"><span class="pdf-icon">PDF</span><span><b>Health Benefits Overview</b><small>The program at a glance</small></span></a></li><li><a href="brochures/plan-benefits.pdf" target="_blank" rel="noopener"><span class="pdf-icon">PDF</span><span><b>Plan Benefits</b><small>Benefits and coverage amounts</small></span></a></li><li><a href="brochures/proposal-guide.pdf" target="_blank" rel="noopener"><span class="pdf-icon">PDF</span><span><b>Proposal Guide</b><small>Prepare for a custom savings proposal</small></span></a></li></ul><a class="btn dark full" href="Trumark-Health-Brochure-Kit.zip" download>Download the brochure kit</a><p class="micro">ZIP file · 4 PDFs · Original provider materials</p></article></div>
   </div>
 </section>

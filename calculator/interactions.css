@@ -56,3 +56,24 @@
 .documents a:is(:hover,:focus-visible){color:var(--ink);background:color-mix(in srgb,var(--glow-color) 10%,white);border-color:color-mix(in srgb,var(--glow-color) 55%,white)}
 .documents a:is(:hover,:focus-visible) b{color:var(--doc-accent)}
 .documents a:focus-visible::before{opacity:1}
+
+/* Reserve one frame while the Wistia player initializes. The poster includes a play icon. */
+.intro-frame {
+  position:relative;
+  aspect-ratio:16/9;
+  background:var(--navy) url("assets/video-poster.jpg") center / cover no-repeat;
+}
+.intro-frame wistia-player { position:absolute; inset:0; display:block; width:100%; height:100% }
+.intro-frame wistia-player:not(:defined) { cursor:progress }
+.hero-video:hover { transform:none }
+button.video-caption, .video-body button.text-link { border:0; background:none; text-align:left }
+button.video-caption { color:inherit; width:100% }
+button.video-caption:hover { background:#ffffff0d }
+button.video-caption:focus-visible { outline-offset:-4px; outline-color:var(--mint) }
+.video-body button.text-link { padding:0; text-decoration:underline }
+.video-body button.text-link:hover { text-decoration-thickness:2px }
+@media (max-width:620px) {
+  .hero-video:not(.expanded) .intro-frame { width:37%; align-self:center }
+  .hero-video.expanded { display:block }
+  .intro-frame { scroll-margin-bottom:76px }
+}

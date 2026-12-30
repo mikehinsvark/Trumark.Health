@@ -121,3 +121,45 @@
     });
   });
 })();
+
+// Keep both views of the introduction on the page and let just one play at a time.
+(() => {
+  const players = document.querySelectorAll('.intro-frame wistia-player');
+  players.forEach(player => {
+    const button = document.querySelector('button[aria-controls="' + player.id + '"]');
+    const frame = player.closest('.intro-frame');
+    const icon = button.querySelector('.play-icon');
+    function showAction(action) {
+      if (icon) {
+        icon.textContent = action === 'Pause' ? '\u275a\u275a' : '\u25b6';
+        button.setAttribute('aria-label', action + ' the 85-second Trumark Health introduction');
+      } else {
+        button.textContent = action + ' the introduction';
+      }
+    }
+    player.addEventListener('play', () => {
+      players.forEach(other => {
+        if (other !== player && other.state === 'playing') other.pause();
+      });
+      player.closest('.hero-video')?.classList.add('expanded');
+      frame.scrollIntoView({ block: 'nearest' });
+      showAction('Pause');
+    });
+    player.addEventListener('pause', () => showAction('Resume'));
+    player.addEventListener('ended', () => showAction('Replay'));
+
+    function play() {
+      player.play();
+    }
+    function togglePlayback() {
+      if (player.state === 'playing') player.pause();
+      else if (typeof player.play === 'function') play();
+      else player.addEventListener('api-ready', play, { once: true });
+    }
+    button.addEventListener('click', togglePlayback);
+    // A visitor may tap the artwork before the asynchronous embed is ready.
+    player.addEventListener('click', () => {
+      if (!player.matches(':defined')) togglePlayback();
+    });
+  });
+})();

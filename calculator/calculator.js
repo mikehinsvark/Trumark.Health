@@ -44,8 +44,10 @@
     };
   }
 
-  function summary(value) {
+  function summary(value, refid) {
     const r = calc(value);
+    const video = new URL('https://trumark.health/calculator/#video');
+    if (/^AA\d{4}$/.test(refid)) video.searchParams.set('refid', refid);
     return `Trumark Health — Section 125 Savings Estimate
 Employees: ${count.format(r.n)} (${count.format(r.ftN)} full-time, ${count.format(r.ptN)} part-time)
 Estimated annual employer payroll tax savings: ${usd(r.annual)} (${usd(r.monthly)}/month, ${usd(r.five)} over 5 years, ${usd(r.ten)} over 10 years)
@@ -54,7 +56,7 @@ Potential business value increase: ${usd(r.valuation)} (at a ${r.m.toFixed(1)}×
 Potential employee take-home pay: full-time +$83–$100/month (+$1,000–$1,200/year); part-time +$50–$63/month (+$600–$750/year). Across the team: ${usd(r.teamMonthlyLo)}–${usd(r.teamMonthlyHi)} per month and ${usd(r.teamLo)}–${usd(r.teamHi)} per year.
 The illustrated plan is designed for $0 employee out-of-pocket cost, subject to eligibility and plan terms.
 Benefits described in the program materials: 24/7 virtual urgent care, $0-copay prescriptions on 1,000+ medications, hospital indemnity up to $1,000/day, critical illness $2,500, accident $1,000, ER & ambulance up to $500, surgery & anesthesia, behavioral health, family telemedicine, Zig Ziglar life coaching, and virtual vet care.
-Watch the 85-second video: https://mikeceo.wistia.com/s/ydgx6igmq0moq71
+Watch the 85-second video: ${video.href}
 Estimates only; not guaranteed. Savings and take-home pay vary by eligibility, participation, wages, plan terms, and tax treatment. Benefit amounts shown are plan maximums and may vary by plan design. Multi-year figures assume the same workforce and annual savings; they do not account for future changes.
 Multiples vary by industry, size, growth and market conditions. Use the multiple your CPA, banker or M&A advisor uses for your business.`;
   }
@@ -180,7 +182,9 @@ Multiples vary by industry, size, growth and market conditions. Use the multiple
     on('print-estimate', 'click', () => { commitEmployeeInput(); window.print(); });
     on('copy', 'click', async () => {
       commitEmployeeInput();
-      const text = summary(state);
+      // Reuse the normalized booking ID without copying any other query parameters.
+      const booking = document.querySelector('[data-booking-referral]');
+      const text = summary(state, booking && new URL(booking.href).searchParams.get('refid'));
       const fallback = $('fallback');
       try {
         await navigator.clipboard.writeText(text);
